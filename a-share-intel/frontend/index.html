@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e16">
+  <title>股况 · A 股情报</title>
+  <link rel="stylesheet" href="/intel/assets/styles.css">
+  <link rel="stylesheet" href="/site-header.css">
+  <script type="module" src="/intel/assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/" aria-label="股况首页">
+        <span class="site-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        股况
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="/#lookup-title">行情查询</a>
+        <a href="/kline">K 线看板</a>
+        <a href="/intel" aria-current="page">A 股情报</a>
+      </nav>
+      <span class="header-source">数据接入 · 东方财富与巨潮资讯</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>A 股情报</h1>
+      <p>按股票代码查看上市公司公告，对比原始正文与清洗结果。</p>
+    </div>
+
+    <div class="workspace">
+      <aside class="controls panel" aria-labelledby="search-title">
+        <h2 id="search-title">公告查询</h2>
+        <form id="lookup">
+          <label for="stock-code">股票代码</label>
+          <input id="stock-code" name="query" value="600519" maxlength="24" autocomplete="off" spellcheck="false" required>
+          <div class="examples" aria-label="股票代码示例">
+            <button type="button" data-code="600519">600519</button>
+            <button type="button" data-code="000001">000001</button>
+          </div>
+          <button type="submit" id="fetch-button" class="primary">立即抓取</button>
+          <button type="button" id="stored-button" class="secondary">查看已入库</button>
+        </form>
+        <section id="fetch-progress" class="fetch-progress" aria-labelledby="progress-title" hidden>
+          <div class="progress-heading">
+            <h3 id="progress-title">抓取进度</h3>
+            <span id="progress-time"></span>
+          </div>
+          <p id="progress-summary" class="progress-detail"></p>
+          <ul id="progress-sources" class="progress-sources"></ul>
+        </section>
+        <p id="fetch-status" class="feedback" role="status" aria-live="polite"></p>
+        <div id="fetch-stats" hidden>
+          <dl class="stats">
+            <div><dt>抓取</dt><dd id="fetched">0</dd></div>
+            <div><dt>新增</dt><dd id="inserted">0</dd></div>
+            <div><dt>跳过</dt><dd id="skipped">0</dd></div>
+          </dl>
+          <ul id="source-status" class="source-status"></ul>
+        </div>
+      </aside>
+
+      <section class="panel feed" aria-labelledby="feed-title">
+        <div class="feed-top">
+          <div>
+            <h2 id="feed-title">公告信息流</h2>
+            <p id="result-count" class="hint" aria-live="polite"></p>
+          </div>
+          <div class="filters">
+            <label><span class="sr-only">来源</span>
+              <select id="source">
+                <option value="all">全部来源</option>
+                <option value="eastmoney">东方财富公告</option>
+                <option value="cninfo">巨潮资讯</option>
+              </select>
+            </label>
+            <label><span class="sr-only">排序</span>
+              <select id="sort">
+                <option value="time">最新发布</option>
+                <option value="hot">热度优先</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="views" role="group" aria-label="正文字段">
+          <button type="button" data-view="clean_content" aria-pressed="true">清洗后文本</button>
+          <button type="button" data-view="raw_content" aria-pressed="false">原始未清洗文本</button>
+        </div>
+        <p id="feed-status" class="feed-status" role="status">正在读取已入库公告…</p>
+        <div id="items" aria-busy="false"></div>
+        <nav id="pagination" class="pagination" aria-label="公告分页" hidden>
+          <button type="button" id="previous">上一页</button>
+          <span id="page-number"></span>
+          <button type="button" id="next">下一页</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

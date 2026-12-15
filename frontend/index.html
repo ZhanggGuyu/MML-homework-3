@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b11">
+  <meta name="description" content="查询沪深 A 股及美股的最新成交价、涨跌幅和成交时间。">
+  <title>股况 · 股票行情查询</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/site-header.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/" aria-label="股况首页">
+        <span class="site-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        股况
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="/#lookup-title" aria-current="page">行情查询</a>
+        <a href="/kline">K 线看板</a>
+        <a href="/intel">A 股情报</a>
+      </nav>
+      <span class="header-source">数据接入 · 长桥</span>
+    </div>
+  </header>
+
+  <main class="shell dashboard">
+    <div class="page-intro">
+      <h1>股票行情</h1>
+      <p>查看沪深 A 股及美股的最新成交价与涨跌幅。</p>
+    </div>
+
+    <section class="market-section" aria-labelledby="market-title">
+      <div class="section-heading">
+        <h2 id="market-title">行情速览</h2>
+        <button class="text-button" type="button" id="refresh-market">
+          <span aria-hidden="true">↻</span> <span id="market-refresh-label">刷新</span>
+        </button>
+      </div>
+      <div class="market-grid" id="market-grid">
+        <button type="button" class="market-card" data-symbol="AAPL" aria-pressed="false">
+          <span class="market-identity"><strong>苹果</strong><span>AAPL</span></span>
+          <span class="market-figures"><span data-price>—</span><span class="change-chip" data-change>—</span></span>
+          <span class="market-meta"><span>美股 · USD</span><span data-source>待加载</span></span>
+        </button>
+        <button type="button" class="market-card" data-symbol="TSLA" aria-pressed="false">
+          <span class="market-identity"><strong>特斯拉</strong><span>TSLA</span></span>
+          <span class="market-figures"><span data-price>—</span><span class="change-chip" data-change>—</span></span>
+          <span class="market-meta"><span>美股 · USD</span><span data-source>待加载</span></span>
+        </button>
+        <button type="button" class="market-card" data-symbol="600519" aria-pressed="false">
+          <span class="market-identity"><strong>贵州茅台</strong><span>600519</span></span>
+          <span class="market-figures"><span data-price>—</span><span class="change-chip" data-change>—</span></span>
+          <span class="market-meta"><span>沪市 · CNY</span><span data-source>待加载</span></span>
+        </button>
+        <button type="button" class="market-card" data-symbol="000001" aria-pressed="false">
+          <span class="market-identity"><strong>平安银行</strong><span>000001</span></span>
+          <span class="market-figures"><span data-price>—</span><span class="change-chip" data-change>—</span></span>
+          <span class="market-meta"><span>深市 · CNY</span><span data-source>待加载</span></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <div class="main-column">
+        <section class="panel lookup-panel" aria-labelledby="lookup-title">
+          <div class="section-heading">
+            <h2 id="lookup-title">个股查询</h2>
+            <span class="source-badge" id="quote-source" hidden></span>
+          </div>
+          <form id="lookup" role="search" aria-label="个股行情查询" novalidate>
+            <label class="sr-only" for="symbol">股票代码</label>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="symbol" name="symbol" placeholder="输入股票代码，如 AAPL 或 600519" autocomplete="off"
+                autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-describedby="input-error">
+              <button class="submit" type="submit" id="submit">查询</button>
+            </div>
+            <p class="input-error" id="input-error"></p>
+          </form>
+          <noscript><p class="input-error">请启用 JavaScript 以查询股票行情。</p></noscript>
+
+          <div class="result-panel" id="result-panel" data-state="idle">
+            <div id="result-loading" class="result-message" hidden>正在查询股票行情…</div>
+            <div id="quote" hidden>
+              <div class="quote-overview">
+                <div class="quote-identity">
+                  <h3 id="stock-name"></h3>
+                  <span id="stock-symbol"></span>
+                </div>
+                <dl class="quote-figures">
+                  <div>
+                    <dt id="stock-price-label">最新成交价</dt>
+                    <dd><strong id="stock-price"></strong><span id="stock-currency"></span></dd>
+                  </div>
+                  <div>
+                    <dt>涨跌幅</dt>
+                    <dd><strong id="stock-change" class="change-chip"></strong><span id="stock-direction"></span></dd>
+                  </div>
+                </dl>
+              </div>
+              <dl class="quote-details">
+                <div>
+                  <dt>市场与时段</dt>
+                  <dd id="quote-session"></dd>
+                </div>
+                <div id="quote-trade-time">
+                  <dt>成交时间 <span>北京时间</span></dt>
+                  <dd><time id="quote-time"></time></dd>
+                </div>
+              </dl>
+              <p class="quote-updates" id="quote-updates"></p>
+            </div>
+            <div class="result-message result-error" id="result-error" hidden>
+              <strong>查询失败</strong>
+              <p id="error-text"></p>
+            </div>
+          </div>
+          <p class="sr-only" id="query-status" role="status" aria-atomic="true"></p>
+        </section>
+
+        <section class="panel activity-panel" aria-labelledby="activity-title">
+          <div class="section-heading">
+            <h2 id="activity-title">报价动态</h2>
+            <span class="heading-note">本页查询 · 北京时间</span>
+          </div>
+          <p id="activity-empty" class="empty-note">查到行情后，将在这里显示报价记录。</p>
+          <ol class="activity-list" id="activity-list"></ol>
+        </section>
+      </div>
+
+      <aside class="side-column" aria-label="查询辅助">
+        <section class="panel side-panel" aria-labelledby="recents-title">
+          <div class="section-heading"><h2 id="recents-title">最近查询</h2></div>
+          <p id="recents-empty" class="empty-note">暂无查询记录</p>
+          <ul id="recents-list" class="recents-list"></ul>
+        </section>
+        <section class="panel side-panel" aria-labelledby="formats-title">
+          <div class="section-heading"><h2 id="formats-title">市场代码</h2></div>
+          <dl class="format-list">
+            <div><dt>沪市 <small>.SH</small></dt><dd><button type="button" data-symbol="600519.SH">600519.SH</button></dd></div>
+            <div><dt>深市 <small>.SZ</small></dt><dd><button type="button" data-symbol="000001.SZ">000001.SZ</button></dd></div>
+            <div><dt>美股 <small>.US</small></dt><dd><button type="button" data-symbol="AAPL.US">AAPL.US</button></dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

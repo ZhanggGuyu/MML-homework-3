@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d16">
+  <title>股况 · A 股 K 线看板</title>
+  <link rel="stylesheet" href="/site-header.css">
+  <link rel="stylesheet" href="/kline/assets/kline.css">
+  <script defer src="/kline/vendor/echarts.min.js"></script>
+  <script defer src="/kline/assets/kline.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/" aria-label="股况首页">
+        <span class="site-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        股况
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="/#lookup-title">行情查询</a>
+        <a href="/kline" aria-current="page">K 线看板</a>
+        <a href="/intel">A 股情报</a>
+      </nav>
+      <span class="header-source">日线数据 · AKShare</span>
+    </div>
+  </header>
+  <main class="shell">
+    <h1>A 股 K 线看板</h1>
+    <p class="intro">查看个股前复权日线、成交量与技术指标。</p>
+    <form id="lookup" class="panel lookup">
+      <label>股票代码
+        <input id="symbol" name="symbol" value="600519" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 位股票代码" required>
+      </label>
+      <label>开始日期 <input id="start" name="start" type="date" min="1990-01-01" required></label>
+      <label>结束日期 <input id="end" name="end" type="date" min="1990-01-01" required></label>
+      <button type="submit" id="submit" class="primary">查询日线</button>
+      <div class="examples" aria-label="示例股票">
+        <button type="button" data-symbol="600519">600519 贵州茅台</button>
+        <button type="button" data-symbol="000001">000001 平安银行</button>
+        <button type="button" data-symbol="300750">300750 宁德时代</button>
+      </div>
+    </form>
+    <p id="feedback" class="panel feedback" role="status" hidden></p>
+    <section id="market" class="panel market" aria-labelledby="chart-title" hidden>
+      <div class="market-top">
+        <div>
+          <h2 id="chart-title"></h2>
+          <p id="caption" class="caption"></p>
+        </div>
+        <div id="data-source" class="data-source"></div>
+      </div>
+      <dl class="market-stats">
+        <div><dt id="reading-date">收盘价</dt><dd id="close">—</dd></div>
+        <div><dt>涨跌幅</dt><dd id="change">—</dd></div>
+        <div><dt>开盘</dt><dd id="open">—</dd></div>
+        <div><dt>最高</dt><dd id="high">—</dd></div>
+        <div><dt>最低</dt><dd id="low">—</dd></div>
+        <div><dt>成交量（股）</dt><dd id="volume">—</dd></div>
+      </dl>
+      <div class="chart-controls">
+        <div class="indicators" role="group" aria-label="技术指标">
+          <label><input id="ma" type="checkbox" checked> MA</label>
+          <label><input id="macd" type="checkbox" checked> MACD</label>
+          <label><input id="spikes" type="checkbox"> 放量标记</label>
+        </div>
+        <button id="full-range" type="button">查看全区间</button>
+      </div>
+      <div id="legend" class="legend" aria-hidden="true"></div>
+      <div id="chart" class="chart" role="img" aria-label="联动的日 K 线图、成交量图和技术指标图"></div>
+      <p class="chart-hint">滚轮缩放，拖动平移。将鼠标移到图上可查看单日行情。</p>
+    </section>
+  </main>
+</body>
+</html>

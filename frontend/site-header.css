@@ -1,0 +1,88 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid #32283e;
+  background: #100d16f5;
+  font: 14px/1.55 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.header-inner {
+  display: flex;
+  width: min(1264px, calc(100% - 64px));
+  min-height: 65px;
+  align-items: center;
+  gap: 39px;
+  margin-inline: auto;
+}
+
+.site-header a { text-decoration: none; }
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5eff9;
+  font-size: 21px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.site-brand-mark {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 8px;
+  border: 1px solid #735638;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #38263e, #1d1425);
+}
+
+.site-brand-mark i { width: 3px; height: 7px; border-radius: 1px; background: #f0cb80; }
+.site-brand-mark i:nth-child(2) { height: 11px; }
+.site-brand-mark i:nth-child(3) { height: 16px; }
+
+.site-nav { display: flex; align-self: stretch; gap: 27px; font-size: 13px; }
+.site-nav a { display: flex; align-items: center; color: #b6aac2; white-space: nowrap; }
+.site-nav a:hover { color: #f5eff9; }
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px #f0cb80; color: #f0cb80; }
+
+.header-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 4px 9px;
+  border: 1px solid #5c476f;
+  border-radius: 6px;
+  background: #24192f;
+  color: #dac7f6;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.header-source::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+@media (max-width: 860px) {
+  .header-inner { width: calc(100% - 40px); }
+}
+
+@media (max-width: 600px) {
+  .header-inner { min-height: 54px; gap: 16px; }
+  .site-brand { font-size: 18px; gap: 7px; }
+  .site-brand-mark { width: 28px; height: 28px; padding-bottom: 5px; }
+  .site-nav { gap: 14px; font-size: 12px; }
+  .header-source { display: none; }
+}
+
+@media (max-width: 480px) {
+  .header-inner { width: calc(100% - 24px); }
+}
